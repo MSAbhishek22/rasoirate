@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RasoiRate — split the wholesale minimum with nearby restaurants</title>
+<meta name="description" content="Pooling calculator: how many nearby restaurants to split a wholesale MOQ, saving per month, and wastage risk if you buy alone.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <nav><a class="brand" href="#top">Rasoi<span>Rate</span></a>
+    <div><a href="#calculator">Calculator</a><a href="#chart">Savings chart</a><a href="#split">Order split</a><a href="#limits">Honest limits</a></div></nav>
+  <div class="hero-grid" id="top">
+    <div>
+      <p class="eyebrow">For small restaurants · Fix My Itch</p>
+      <h1>Wholesale rates need big minimums. Split the minimum, not the margin.</h1>
+      <p class="lede">Enter what you actually use each day. RasoiRate works out how many nearby restaurants must share one wholesale order before it expires, what you save a month, and what rots if you buy alone.</p>
+      <a class="cta" href="#calculator">Run my numbers ↓</a>
+      <p class="note">Sample prices below are <strong>editable examples, not live supplier rates</strong>. Replace them with your supplier's quote.</p>
+    </div>
+    <aside class="hero-card" aria-live="polite">
+      <p class="eyebrow light">With the sample basket</p>
+      <div class="big" id="heroSaving">—</div><p>saved per month, per restaurant, vs retail</p>
+      <div class="big saffron" id="heroNeeded">—</div><p>restaurants needed so nothing expires</p>
+      <div class="big rust" id="heroWaste">—</div><p>wastage cost if one restaurant buys every MOQ alone</p>
+    </aside>
+  </div>
+</header>
+
+<main>
+<section id="calculator" class="paper">
+  <div class="section-head"><div><p class="eyebrow">01 · Your ingredients</p><h2>Edit the basket. Every number updates live.</h2></div>
+  <div class="pool-box">
+    <label for="pool">Restaurants in the pool (including you): <strong id="poolOut">4</strong></label>
+    <input id="pool" type="range" min="1" max="12" step="1" value="4">
+    <div class="row-btns"><button id="addBtn" type="button">+ Add ingredient</button><button id="resetBtn" type="button">Reset samples</button></div>
+  </div></div>
+  <div class="table-wrap"><table id="ingTable">
+    <thead><tr><th>Ingredient</th><th>Unit</th><th>Retail ₹/unit</th><th>Wholesale ₹/unit</th><th>MOQ</th><th>Use / day</th><th>Shelf life (days)</th><th>Needed</th><th>Saving / month</th><th>Waste alone</th><th><span class="sr">Remove</span></th></tr></thead>
+    <tbody id="tbody"></tbody>
+  </table></div>
+  <div id="verdicts" class="verdicts" aria-live="polite"></div>
+</section>
+
+<section id="chart" class="dark">
+  <p class="eyebrow light">02 · See it</p><h2>Saving vs wastage, per ingredient</h2>
+  <p class="lede light">Saffron bar = saving per month if you pool. Rust bar = cost of what would expire if you bought the full MOQ alone. Both bars are drawn from your edited numbers above.</p>
+  <div class="canvas-box"><canvas id="gl" aria-label="3D bar chart of saving per month and wastage cost per ingredient"></canvas>
+  <p id="glFallback" class="note light" hidden>3D could not load (offline CDN?) — the table and split below still carry every number.</p></div>
+  <div id="legend" class="legend"></div>
+</section>
+
+<section id="split" class="paper">
+  <p class="eyebrow">03 · Take it to your neighbours</p><h2>Order split you can copy</h2>
+  <p>One round of shares for the pool size you picked. Paste it into WhatsApp or hand it to the supplier — then confirm live price, delivery and quality yourselves.</p>
+  <div class="table-wrap"><table><thead><tr><th>Ingredient</th><th>Order</th><th>Each takes</th><th>Each pays</th><th>Saving / month</th></tr></thead><tbody id="splitBody"></tbody></table></div>
+  <label class="sr" for="splitText">Copyable order split</label>
+  <textarea id="splitText" rows="9" readonly></textarea>
+  <button id="copyBtn" type="button" class="cta dark-cta">Copy order split</button>
+  <span id="copyMsg" role="status"></span>
+</section>
+
+<section id="limits" class="cream-band">
+  <p class="eyebrow">04 · Honest limits</p><h2>What this does not know</h2>
+  <ul class="limits">
+    <li><strong>No live prices.</strong> Samples are placeholders. A wholesale quote can change daily; edit before trusting a saving.</li>
+    <li><strong>Neighbours are assumed similar.</strong> The split is equal shares and equal daily use. Uneven kitchens need uneven shares — adjust by hand.</li>
+    <li><strong>Shelf life is a cliff in the maths, not in real life.</strong> Quality fades before expiry; storage, fridge space and delivery delays are not modelled.</li>
+    <li><strong>No supplier, payment or delivery is arranged here.</strong> This is a calculator and a copyable split, not a marketplace.</li>
+  </ul>
+</section>
+</main>
+<footer>RasoiRate · a pooling calculator, not a supplier · sample prices are editable examples</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body></html>
